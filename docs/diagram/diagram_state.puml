@@ -1,0 +1,112 @@
+@startuml
+title Wypożyczalnia sprzętu narciarskiego – wzorzec State
+
+skinparam classAttributeIconSize 0
+
+class Rezerwacja <<Context>> {
+  - id: int
+  - dataWypozyczenia: Date
+  - terminZwrotu: Date
+  - dataZwrotu: Date
+  - stan: StanRezerwacji
+  + wydajSprzet(): void
+  + anuluj(): void
+  + zarejestrujZwrot(dataZwrotu: Date): void
+  + ustawStan(nowyStan: StanRezerwacji): void
+}
+class Sprzet {
+  - id: int
+  - nazwa: String
+  - marka: String
+  - rozmiar: String
+  - typ: String
+  - cenaZaDobe: Decimal
+  - dostepny: boolean
+}
+class Klient {
+  - id: int
+  - imie: String
+  - nazwisko: String
+  - email: String
+  - telefon: String
+}
+interface StanRezerwacji{
+  + wydajSprzet(rezerwacja: Rezerwacja): void
+  + anuluj(rezerwacja: Rezerwacja): void
+  + zarejestrujZwrot(rezerwacja: Rezerwacja, dataZwrotu: Date): void
+  + weryfikujTermin(rezerwacja: Rezerwacja, aktualnaData: Date): void
+}
+
+class OczekujacaNaWydanie {
+  + wydajSprzet(rezerwacja: Rezerwacja): void
+  + anuluj(rezerwacja: Rezerwacja): void
+  + zarejestrujZwrot(rezerwacja: Rezerwacja, dataZwrotu: Date): void
+  + weryfikujTermin(rezerwacja: Rezerwacja, aktualnaData: Date): void
+}
+
+class Wypozyczona {
+  + wydajSprzet(rezerwacja: Rezerwacja): void
+  + anuluj(rezerwacja: Rezerwacja): void
+  + zarejestrujZwrot(rezerwacja: Rezerwacja, dataZwrotu: Date): void
+  + weryfikujTermin(rezerwacja: Rezerwacja, aktualnaData: Date): void
+}
+
+class PoTerminie  {
+  + wydajSprzet(rezerwacja: Rezerwacja): void
+  + anuluj(rezerwacja: Rezerwacja): void
+  + zarejestrujZwrot(rezerwacja: Rezerwacja, dataZwrotu: Date): void
+  + weryfikujTermin(rezerwacja: Rezerwacja, aktualnaData: Date): void
+}
+
+class Zakonczona {
+  + wydajSprzet(rezerwacja: Rezerwacja): void
+  + anuluj(rezerwacja: Rezerwacja): void
+  + zarejestrujZwrot(rezerwacja: Rezerwacja, dataZwrotu: Date): void
+  + weryfikujTermin(rezerwacja: Rezerwacja, aktualnaData: Date): void
+}
+
+class Anulowana {
+  + wydajSprzet(rezerwacja: Rezerwacja): void
+  + anuluj(rezerwacja: Rezerwacja): void
+  + zarejestrujZwrot(rezerwacja: Rezerwacja, dataZwrotu: Date): void
+  + weryfikujTermin(rezerwacja: Rezerwacja, aktualnaData: Date): void
+}
+
+class KalkulatorKary {
+  + obliczKare(rezerwacja: Rezerwacja, dataZwrotu: Date): Decimal
+}
+
+Klient "1" -- "0..*" Rezerwacja : składa
+Sprzet "1" -- "0..*" Rezerwacja : dotyczy
+
+Rezerwacja --> StanRezerwacji : aktualny stan
+StanRezerwacji ..> Rezerwacja
+
+StanRezerwacji <|.. OczekujacaNaWydanie
+StanRezerwacji <|.. Wypozyczona
+StanRezerwacji <|.. PoTerminie
+StanRezerwacji <|.. Zakonczona
+StanRezerwacji <|.. Anulowana
+
+PoTerminie ..> KalkulatorKary : oblicza karę przy zwrocie
+
+Wypozyczona ..> PoTerminie : po przekroczeniu terminu
+OczekujacaNaWydanie ..> Wypozyczona : wydanie sprzętu
+OczekujacaNaWydanie ..> Anulowana : anulowanie
+Wypozyczona ..> Zakonczona : zwrot w terminie
+PoTerminie ..> Zakonczona : zwrot po terminie
+
+note right of Rezerwacja
+  Kontekst przechowuje bieżący stan
+  i deleguje mu operacje. Metoda
+  ustawStan jest pakietowa (~), aby
+  nie zmieniać stanu z zewnątrz.
+end note
+
+note bottom of StanRezerwacji
+  Konkretne stany implementują
+  dozwolone akcje i przejścia.
+  Operacje niedozwolone w danym
+  stanie rzucają wyjątek biznesowy.
+end note
+@enduml
