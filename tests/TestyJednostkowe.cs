@@ -125,4 +125,23 @@ public class TestyJednostkowe
         // Assert
         Assert.Equal("PO TERMINIE", rezerwacja.NazwaStanu);
     }
+
+
+    public void EdytujInformacjeOKliencie()
+    {
+        var klient = new Klient(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789");
+
+        //Acc
+
+        klient.EdytujKlienta("Adam", "Nowak", "adam.nowak@example.com", "987654321");
+        
+        //Assert
+        Assert.Equal("Adam", klient.Imie);
+        Assert.Equal("Nowak", klient.Nazwisko);
+        Assert.Equal("adam.nowak@example.com", klient.Email);
+        Assert.Equal("987654321", klient.Telefon);
+    }
+
+
+
 }

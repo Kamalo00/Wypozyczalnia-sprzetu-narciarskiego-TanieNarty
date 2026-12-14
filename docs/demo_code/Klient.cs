@@ -16,4 +16,11 @@ public class Klient
         Email = email;
         Telefon = telefon;
     }
+
+    public Klient EdytujKlienta(string imie, string nazwisko, string email, string telefon)
+    {
+
+    }
+
 }
+
