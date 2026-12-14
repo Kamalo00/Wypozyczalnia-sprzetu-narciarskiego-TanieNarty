@@ -19,11 +19,25 @@ public class Klient
 
     public Klient EdytujKlienta(string imie, string nazwisko, string email, string telefon)
     {
+        if (string.IsNullOrWhiteSpace(imie))
+            throw new ArgumentException($"Pole '{nameof(Imie)}' nie może być puste.", nameof(Imie));
+
+        if (string.IsNullOrWhiteSpace(nazwisko))
+            throw new ArgumentException($"Pole '{nameof(Nazwisko)}' nie może być puste.", nameof(Nazwisko));
+
+        if (string.IsNullOrWhiteSpace(email))
+            throw new ArgumentException($"Pole '{nameof(Email)}' nie może być puste.", nameof(Email));
+
+        if (string.IsNullOrWhiteSpace(telefon))
+            throw new ArgumentException($"Pole '{nameof(Telefon)}' nie może być puste.", nameof(Telefon));
+
         this.Imie = imie;
         this.Nazwisko = nazwisko;
         this.Email = email;
         this.Telefon = telefon;
         return this;
+
+
     }
 
 }
