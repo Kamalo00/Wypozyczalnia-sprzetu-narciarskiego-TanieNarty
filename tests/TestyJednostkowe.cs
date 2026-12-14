@@ -6,6 +6,7 @@ public class TestyJednostkowe
     private static readonly DateTime Start = new(2027, 1, 10);
     private static readonly DateTime Termin = new(2027, 1, 12);
 
+
     private static Sprzet Narty() => new(1, "Narty", "Atomic", "170", "narty", 80m);
 
     private static Rezerwacja NowaRezerwacja(Sprzet sprzet) =>
@@ -143,6 +144,28 @@ public class TestyJednostkowe
         Assert.Equal("987654321", klient.Telefon);
     }
 
+    [Fact]
+    public void KlientWypozyczaSprzet()
+    {
+        var klient = new Klient(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789");
+        var narty = new Sprzet(1, "Narty", "Atomic", "170", "narty", 80m);
+        var rezerwacja = new Rezerwacja(1, narty, klient, Start, Termin);
 
+        //Act   
+        rezerwacja.WydajSprzet();
+
+        DateTime DataZwrotu = new(2027, 1, 11);
+        rezerwacja.WeryfikujTermin(DataZwrotu);
+        rezerwacja.ZarejestrujZwrot(DataZwrotu);
+
+
+
+        //Assert
+        Assert.Equal("ZAKOŃCZONA", rezerwacja.NazwaStanu);
+
+
+
+
+    }
 
 }
