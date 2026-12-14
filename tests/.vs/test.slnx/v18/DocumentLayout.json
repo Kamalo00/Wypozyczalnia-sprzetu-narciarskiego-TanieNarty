@@ -34,7 +34,7 @@
               "RelativeDocumentMoniker": "TestyJednostkowe.cs",
               "ToolTip": "C:\\Users\\Lenovo\\Documents\\GitHub\\WypozyczalniaNart\\tests\\TestyJednostkowe.cs",
               "RelativeToolTip": "TestyJednostkowe.cs",
-              "ViewState": "AgIAAGoAAAAAAAAAAAAcwI0AAAAyAAAAAAAAAA==",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAiwHwAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T16:38:07.526Z",
               "EditorCaption": ""
@@ -42,15 +42,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Testy",
+              "Title": "Testy.csproj",
               "DocumentMoniker": "C:\\Users\\Lenovo\\Documents\\GitHub\\WypozyczalniaNart\\tests\\Testy.csproj",
               "RelativeDocumentMoniker": "Testy.csproj",
               "ToolTip": "C:\\Users\\Lenovo\\Documents\\GitHub\\WypozyczalniaNart\\tests\\Testy.csproj",
               "RelativeToolTip": "Testy.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-14T16:37:59.407Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T16:37:59.407Z"
             },
             {
               "$type": "Document",
@@ -60,7 +59,7 @@
               "RelativeDocumentMoniker": "..\\docs\\demo_code\\Klient.cs",
               "ToolTip": "C:\\Users\\Lenovo\\Documents\\GitHub\\WypozyczalniaNart\\docs\\demo_code\\Klient.cs",
               "RelativeToolTip": "..\\docs\\demo_code\\Klient.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAzwBsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T16:36:19.03Z",
               "EditorCaption": ""
@@ -75,8 +74,7 @@
               "RelativeToolTip": "..\\docs\\demo_code\\Anulowana.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T16:36:03.713Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T16:36:03.713Z"
             }
           ]
         }

@@ -127,6 +127,7 @@ public class TestyJednostkowe
     }
 
 
+    [Fact]
     public void EdytujInformacjeOKliencie()
     {
         var klient = new Klient(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789");
