@@ -1,7 +1,11 @@
 namespace Wypozyczalnia;
 
+/// <summary>
+/// Stan końcowy: rezerwacja została anulowana.
+/// </summary>
 internal class Anulowana : IStanRezerwacji
-{
+{   
+
     public string Nazwa => "ANULOWANA";
 
     private static BladBiznesowyException Blad() => new("Rezerwacja jest anulowana.");

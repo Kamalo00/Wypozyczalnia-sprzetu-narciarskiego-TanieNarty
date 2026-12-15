@@ -1,5 +1,7 @@
 namespace Wypozyczalnia;
-
+/// <summary>
+/// Stan końcowy: Oczekująca na wydanie.
+/// </summary>
 internal class OczekujacaNaWydanie : IStanRezerwacji
 {
     public string Nazwa => "OCZEKUJĄCA NA WYDANIE";
