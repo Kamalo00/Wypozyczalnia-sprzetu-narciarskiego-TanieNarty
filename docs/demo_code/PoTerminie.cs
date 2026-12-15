@@ -1,5 +1,7 @@
 namespace Wypozyczalnia;
-
+/// <summary>
+/// Stan końcowy: Oddano sprzęt po terminie.
+/// </summary>
 internal class PoTerminie : IStanRezerwacji
 {
     private readonly KalkulatorKary _kalkulator = new();

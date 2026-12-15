@@ -1,5 +1,8 @@
 namespace Wypozyczalnia;
 
+/// <summary>
+/// Stan końcowy: Rezerwacja została zakończona, sprzęt został zwrócony.
+/// </summary>
 internal class Zakonczona : IStanRezerwacji
 {
     public string Nazwa => "ZAKOŃCZONA";

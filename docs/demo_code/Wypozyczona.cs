@@ -1,5 +1,8 @@
 namespace Wypozyczalnia;
 
+/// <summary>
+/// Stan końcowy: Sprzęt został wydany i jest w trakcie wypożyczenia.
+/// </summary>
 internal class Wypozyczona : IStanRezerwacji
 {
     public string Nazwa => "WYPOŻYCZONA";
